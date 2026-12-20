@@ -2,6 +2,17 @@
 
 Painel em Power BI da movimentação de carga nas ferrovias federais concedidas (2019 a out/2026), com dados abertos da ANTT (SIADE, Produção Origem-Destino).
 
+
+## Painel (Power BI Service)
+
+Dados ANTT 2019–2026 (out). Modelo estrela com 9 medidas DAX; 2025 conferido contra os CSV: 555,1 Mt, 408,2 bi TKU, 735 km, +2,4% sobre 2024.
+
+| Visão geral | Mercadorias |
+|---|---|
+| ![Visão geral](prints/1-visao-geral.png) | ![Mercadorias](prints/2-mercadorias.png) |
+| **Corredores** | **Sazonalidade do agro** |
+| ![Corredores](prints/3-corredores.png) | ![Sazonalidade do agro](prints/4-sazonalidade-agro.png) |
+
 ## O que tem aqui
 - `preparar_dados.py` — baixa os CSV da ANTT e gera um modelo estrela em `dados/tratados/` (CSV UTF-8 e `painel_logistica.xlsx`).
 - `gerar_pbip.py` — gera no Mac o projeto Power BI (`powerbi/painel-logistica.pbip`) com modelo e medidas DAX, para abrir no Windows.
