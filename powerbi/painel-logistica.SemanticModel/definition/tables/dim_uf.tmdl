@@ -1,21 +1,21 @@
 table dim_uf
-	lineageTag: 89974847-54c4-4793-a778-6bda3263cd45
+	lineageTag: f6ae9ebf-9936-48da-bcee-3af256ead52f
 
 	column uf
 		dataType: string
-		lineageTag: 075aa77a-cb78-448e-a604-a1a5bb8b11ad
+		lineageTag: 1a36b63a-85d4-455c-8ff7-a66756cf4edd
 		summarizeBy: none
 		sourceColumn: uf
 
 	column regiao
 		dataType: string
-		lineageTag: e294d511-5213-4f43-9f1a-6709853fe446
+		lineageTag: a26b8273-d8db-44e8-9556-d4c8972ea6de
 		summarizeBy: none
 		sourceColumn: regiao
 
 	column uf_mapa
 		dataType: string
-		lineageTag: 39de4710-ec30-476a-8aab-a0a9cb31bba0
+		lineageTag: 5b018f2b-3cee-40f6-88f7-e84e25b13334
 		summarizeBy: none
 		sourceColumn: uf_mapa
 

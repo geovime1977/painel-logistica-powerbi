@@ -30,7 +30,7 @@ MEDIDAS = [
     ("Toneladas (Mt)", "[Toneladas] / 1e6", "#,0.0"),
     ("TKU (bi)", "SUM(fato_producao[tku]) / 1e9", "#,0.0"),
     ("Distancia Media (km)", "DIVIDE(SUM(fato_producao[tku]), [Toneladas])", "#,0"),
-    ("Toneladas Ano Anterior", "CALCULATE([Toneladas], SAMEPERIODLASTYEAR(dCalendario[Date]))", "#,0"),
+    ("Toneladas Ano Anterior", "CALCULATE([Toneladas], SAMEPERIODLASTYEAR(FILTER(VALUES(dCalendario[Date]), dCalendario[Date] <= EOMONTH(CALCULATE(MAX(fato_producao[data]), ALL(fato_producao)), 0))))", "#,0"),
     ("Variacao % AA", "DIVIDE([Toneladas] - [Toneladas Ano Anterior], [Toneladas Ano Anterior])", "0.0%"),
     ("Participacao %", "DIVIDE([Toneladas], CALCULATE([Toneladas], ALLSELECTED(fato_producao)))", "0.0%"),
     ("Toneladas Acum Ano", "TOTALYTD([Toneladas], dCalendario[Date])", "#,0"),

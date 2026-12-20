@@ -1,21 +1,21 @@
 table dim_ferrovia
-	lineageTag: d0cc7984-cb2d-415d-b7f1-ccb5d0af7231
+	lineageTag: a624fe22-7414-48ce-8e3b-8ba55632dda9
 
 	column ferrovia
 		dataType: string
-		lineageTag: ecd38371-55f9-43b2-8611-71d70020a07e
+		lineageTag: 230e27f4-1bc1-4553-9593-2555bcd0bb0b
 		summarizeBy: none
 		sourceColumn: ferrovia
 
 	column nome_ferrovia
 		dataType: string
-		lineageTag: 24c0ee15-4fd9-4e36-8314-4ca25e1b8883
+		lineageTag: 0127b0b0-8af9-4f2a-a360-117de88a90f8
 		summarizeBy: none
 		sourceColumn: nome_ferrovia
 
 	column grupo_operador
 		dataType: string
-		lineageTag: db1155a5-e8bd-47e2-b8d9-a1c56aff6750
+		lineageTag: c77f3930-4128-4191-9c3b-89214af0fcc2
 		summarizeBy: none
 		sourceColumn: grupo_operador
 

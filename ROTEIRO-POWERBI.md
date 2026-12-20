@@ -52,7 +52,13 @@ TKU (bi) = SUM ( fato_producao[tku] ) / 1e9
 Distancia Media (km) = DIVIDE ( SUM ( fato_producao[tku] ), [Toneladas] )
 
 Toneladas Ano Anterior =
-CALCULATE ( [Toneladas], SAMEPERIODLASTYEAR ( dCalendario[Date] ) )
+CALCULATE (
+    [Toneladas],
+    SAMEPERIODLASTYEAR (
+        FILTER ( VALUES ( dCalendario[Date] ),
+            dCalendario[Date] <= EOMONTH ( CALCULATE ( MAX ( fato_producao[data] ), ALL ( fato_producao ) ), 0 ) )
+    )
+)
 
 Variacao % AA = DIVIDE ( [Toneladas] - [Toneladas Ano Anterior], [Toneladas Ano Anterior] )
 
@@ -65,7 +71,7 @@ Toneladas por UF Destino =
 CALCULATE ( [Toneladas], USERELATIONSHIP ( fato_producao[uf_destino], dim_uf[uf] ) )
 ```
 
-`Variacao % AA` em 2026 compara jan–out/2026 com jan–out/2025, porque o dado vai só até outubro.
+`Variacao % AA` em 2026 compara jan–out/2026 com jan–out/2025: o filtro corta o ano anterior no último mês com dado (sem ele, 2026 aparecia com -19%).
 
 ## 4. Páginas
 
