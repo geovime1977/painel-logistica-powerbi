@@ -1,0 +1,27 @@
+# painel-logistica-powerbi
+
+Painel em Power BI da movimentação de carga nas ferrovias federais concedidas (2019 a out/2026), com dados abertos da ANTT (SIADE, Produção Origem-Destino).
+
+## O que tem aqui
+- `preparar_dados.py` — baixa os CSV da ANTT e gera um modelo estrela em `dados/tratados/` (CSV UTF-8 e `painel_logistica.xlsx`).
+- `ROTEIRO-POWERBI.md` — passo a passo do modelo, medidas DAX e páginas do painel.
+- `dados/tratados/conferencia_anual.csv` — totais por ano para conferir o painel.
+
+## Exemplos de Uso
+```bash
+uv venv && uv pip install -r requirements.txt
+.venv/bin/python preparar_dados.py            # usa os brutos já baixados
+.venv/bin/python preparar_dados.py --baixar   # baixa de novo da ANTT
+```
+
+Saída real (Mt = milhões de toneladas úteis):
+
+| Ano | Mt | TKU (bi) | Distância média (km) |
+|---|---|---|---|
+| 2019 | 494,9 | 366,7 | 741 |
+| 2025 | 555,1 | 408,2 | 735 |
+| 2026 (jan–out) | 447,5 | 333,7 | 746 |
+
+Minério de ferro responde por cerca de 70% das toneladas; grãos e farelos vêm em segundo.
+
+Fonte: ANTT — dados.antt.gov.br, conjunto "Sistema de Acompanhamento do Desempenho Operacional das Concessionárias (SIADE)".
