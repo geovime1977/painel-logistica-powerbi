@@ -1,0 +1,117 @@
+table fato_producao
+	lineageTag: aa7dd340-ab42-4a19-ba1a-1e13a549b7e5
+
+	column data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f4183200-9a84-4ee9-94b7-6a927178f4dc
+		summarizeBy: none
+		sourceColumn: data
+
+	column ferrovia
+		dataType: string
+		lineageTag: 37c612fa-77d2-4bf4-a7b5-712e78cd6f9d
+		summarizeBy: none
+		sourceColumn: ferrovia
+
+	column mercadoria_antt
+		dataType: string
+		lineageTag: 939cb19e-bd2e-4520-a763-4aab979048ad
+		summarizeBy: none
+		sourceColumn: mercadoria_antt
+
+	column estacao_origem
+		dataType: string
+		lineageTag: 46ded59b-88e5-4c44-8221-96c0356038fe
+		summarizeBy: none
+		sourceColumn: estacao_origem
+
+	column uf_origem
+		dataType: string
+		lineageTag: 118e7b00-c508-46f0-ac0d-07bc1acd2dcb
+		summarizeBy: none
+		sourceColumn: uf_origem
+
+	column estacao_destino
+		dataType: string
+		lineageTag: b68ebaf6-0495-4c17-ba9f-faa41ae583ca
+		summarizeBy: none
+		sourceColumn: estacao_destino
+
+	column uf_destino
+		dataType: string
+		lineageTag: b3821be0-f4b7-48a5-919d-1d62bccc7e8e
+		summarizeBy: none
+		sourceColumn: uf_destino
+
+	column corredor_uf
+		dataType: string
+		lineageTag: cf741a1c-c269-4f7f-9df4-1409a7d7ea85
+		summarizeBy: none
+		sourceColumn: corredor_uf
+
+	column fluxo_interestadual
+		dataType: string
+		lineageTag: cc85ba76-f6a2-468b-9e51-43bac35578f2
+		summarizeBy: none
+		sourceColumn: fluxo_interestadual
+
+	column tu
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4d357e1e-f91e-4eb6-bdac-66ba167a9e56
+		summarizeBy: sum
+		sourceColumn: tu
+
+	column tku
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2c9bfcc2-aacf-4188-be14-a6018d37ab2e
+		summarizeBy: sum
+		sourceColumn: tku
+
+	measure Toneladas = SUM(fato_producao[tu])
+		formatString: #,0
+		lineageTag: 7128831e-776f-48e7-9dfa-c2c8e778c90b
+
+	measure 'Toneladas (Mt)' = [Toneladas] / 1e6
+		formatString: #,0.0
+		lineageTag: 1c866e8a-9080-4bf7-91e6-39353397200d
+
+	measure 'TKU (bi)' = SUM(fato_producao[tku]) / 1e9
+		formatString: #,0.0
+		lineageTag: 66475763-732a-4802-89dd-c7e8ba47e27a
+
+	measure 'Distancia Media (km)' = DIVIDE(SUM(fato_producao[tku]), [Toneladas])
+		formatString: #,0
+		lineageTag: cea16966-137c-4b59-be31-fba2490d9aa8
+
+	measure 'Toneladas Ano Anterior' = CALCULATE([Toneladas], SAMEPERIODLASTYEAR(dCalendario[Date]))
+		formatString: #,0
+		lineageTag: 9f94ae89-6aec-42f1-9ade-f40d2aaa1e7f
+
+	measure 'Variacao % AA' = DIVIDE([Toneladas] - [Toneladas Ano Anterior], [Toneladas Ano Anterior])
+		formatString: 0.0%
+		lineageTag: 615f3a36-19a9-4075-9f9d-53aab2386218
+
+	measure 'Participacao %' = DIVIDE([Toneladas], CALCULATE([Toneladas], ALLSELECTED(fato_producao)))
+		formatString: 0.0%
+		lineageTag: 9d0744d3-3bc0-47cc-a48b-a7639840fbca
+
+	measure 'Toneladas Acum Ano' = TOTALYTD([Toneladas], dCalendario[Date])
+		formatString: #,0
+		lineageTag: dbbc3e10-473c-4db6-ab3f-ca05952537b5
+
+	measure 'Toneladas por UF Destino' = CALCULATE([Toneladas], USERELATIONSHIP(fato_producao[uf_destino], dim_uf[uf]))
+		formatString: #,0
+		lineageTag: 5cc2367e-3a22-402e-a7a4-201be9072330
+
+	partition fato_producao = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "\fato_producao.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"data", type date}, {"ferrovia", type text}, {"mercadoria_antt", type text}, {"estacao_origem", type text}, {"uf_origem", type text}, {"estacao_destino", type text}, {"uf_destino", type text}, {"corredor_uf", type text}, {"fluxo_interestadual", type text}, {"tu", Int64.Type}, {"tku", Int64.Type}}, "en-US")
+				in
+				    Tipos

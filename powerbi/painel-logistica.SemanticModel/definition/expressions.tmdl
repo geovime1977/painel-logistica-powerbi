@@ -1,0 +1,2 @@
+expression PastaDados = "C:\painel-logistica-powerbi\dados\tratados" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b7ffb8c6-e05c-47c5-bee4-c6ade4f18f7c

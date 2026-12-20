@@ -1,0 +1,47 @@
+table dCalendario
+	lineageTag: 1761b82b-236d-4d09-b6ba-58f1586ebbf5
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isNameInferred
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 4533c1e8-0da6-4af5-b1c7-98af902401fc
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Ano
+		dataType: int64
+		isNameInferred
+		formatString: 0
+		lineageTag: da095e29-5016-4de5-b38e-4deaa9af3b5e
+		summarizeBy: none
+		sourceColumn: [Ano]
+
+	column Mes
+		dataType: int64
+		isNameInferred
+		formatString: 0
+		lineageTag: e700b067-b4de-40f6-bd23-b471f9945e6c
+		summarizeBy: none
+		sourceColumn: [Mes]
+
+	column 'Mes Nome'
+		dataType: string
+		isNameInferred
+		lineageTag: 97b01353-9250-4130-a199-66b10674d862
+		summarizeBy: none
+		sourceColumn: [Mes Nome]
+		sortByColumn: Mes
+
+	column 'Ano-Mes'
+		dataType: string
+		isNameInferred
+		lineageTag: 25537bb9-6ccc-4e0a-8fa5-b8f111c9cfc9
+		summarizeBy: none
+		sourceColumn: [Ano-Mes]
+
+	partition dCalendario = calculated
+		mode: import
+		source = ADDCOLUMNS(CALENDAR(DATE(2019, 1, 1), DATE(2026, 12, 31)), "Ano", YEAR([Date]), "Mes", MONTH([Date]), "Mes Nome", FORMAT([Date], "mmm"), "Ano-Mes", FORMAT([Date], "yyyy-mm"))

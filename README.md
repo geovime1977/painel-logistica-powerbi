@@ -4,6 +4,7 @@ Painel em Power BI da movimentação de carga nas ferrovias federais concedidas 
 
 ## O que tem aqui
 - `preparar_dados.py` — baixa os CSV da ANTT e gera um modelo estrela em `dados/tratados/` (CSV UTF-8 e `painel_logistica.xlsx`).
+- `gerar_pbip.py` — gera no Mac o projeto Power BI (`powerbi/painel-logistica.pbip`) com modelo e medidas DAX, para abrir no Windows.
 - `ROTEIRO-POWERBI.md` — passo a passo do modelo, medidas DAX e páginas do painel.
 - `dados/tratados/conferencia_anual.csv` — totais por ano para conferir o painel.
 
@@ -12,6 +13,7 @@ Painel em Power BI da movimentação de carga nas ferrovias federais concedidas 
 uv venv && uv pip install -r requirements.txt
 .venv/bin/python preparar_dados.py            # usa os brutos já baixados
 .venv/bin/python preparar_dados.py --baixar   # baixa de novo da ANTT
+.venv/bin/python gerar_pbip.py                # projeto Power BI em powerbi/
 ```
 
 Saída real (Mt = milhões de toneladas úteis):

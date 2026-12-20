@@ -1,0 +1,52 @@
+{
+  "config": "{\"version\": \"5.43\", \"activeSectionIndex\": 0}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "filters": "[]",
+  "sections": [
+    {
+      "name": "6e83d6c7aab34ee791b7",
+      "displayName": "Visão geral",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [],
+      "ordinal": 0
+    },
+    {
+      "name": "dcf10d545bc94afd9ade",
+      "displayName": "Mercadorias",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [],
+      "ordinal": 1
+    },
+    {
+      "name": "17c0d7af967c45f69f09",
+      "displayName": "Corredores",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [],
+      "ordinal": 2
+    },
+    {
+      "name": "92605694c6b941e4ac2a",
+      "displayName": "Sazonalidade do agro",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [],
+      "ordinal": 3
+    }
+  ]
+}

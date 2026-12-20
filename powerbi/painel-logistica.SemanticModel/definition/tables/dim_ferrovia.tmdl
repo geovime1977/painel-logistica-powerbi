@@ -1,0 +1,30 @@
+table dim_ferrovia
+	lineageTag: d0cc7984-cb2d-415d-b7f1-ccb5d0af7231
+
+	column ferrovia
+		dataType: string
+		lineageTag: ecd38371-55f9-43b2-8611-71d70020a07e
+		summarizeBy: none
+		sourceColumn: ferrovia
+
+	column nome_ferrovia
+		dataType: string
+		lineageTag: 24c0ee15-4fd9-4e36-8314-4ca25e1b8883
+		summarizeBy: none
+		sourceColumn: nome_ferrovia
+
+	column grupo_operador
+		dataType: string
+		lineageTag: db1155a5-e8bd-47e2-b8d9-a1c56aff6750
+		summarizeBy: none
+		sourceColumn: grupo_operador
+
+	partition dim_ferrovia = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "\dim_ferrovia.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"ferrovia", type text}, {"nome_ferrovia", type text}, {"grupo_operador", type text}}, "en-US")
+				in
+				    Tipos

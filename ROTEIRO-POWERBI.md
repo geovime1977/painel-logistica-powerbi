@@ -1,6 +1,17 @@
 # Roteiro de montagem no Power BI
 
-Power BI Desktop só roda no Windows. No Mac, use o computador Windows ou uma máquina virtual.
+Power BI Desktop só roda no Windows. Por isso o modelo é gerado no Mac e o Windows é ligado uma vez só.
+
+## Caminho rápido (PBIP gerado no Mac)
+
+1. No Mac: `.venv/bin/python gerar_pbip.py` (ou `offline receita painel_logistica_pbip`). Cria `powerbi/painel-logistica.pbip` com tabelas, relações, calendário e as 9 medidas.
+2. Leve a pasta inteira do projeto para o Windows (GitHub ou OneDrive) em `C:\painel-logistica-powerbi`. Se ficar em outro lugar, rode no Mac `gerar_pbip.py --pasta-windows "D:\outra\pasta\dados\tratados"` antes de levar, ou troque no Windows em Transformar dados → Editar parâmetros → PastaDados.
+3. No Windows: Arquivo → Opções → Recursos de visualização → marque "Salvar arquivos de projeto do Power BI (.pbip)" (só na primeira vez). Abra `painel-logistica.pbip` e clique em **Atualizar**.
+4. Monte os gráficos das 4 páginas (seção 4 abaixo), confira (seção 5), salve, exporte os prints e **Publicar** no seu workspace do powerbi.com. Desligue o Windows.
+5. Ajustes depois: pelo navegador em app.powerbi.com, no relatório publicado → Editar.
+
+Se o Power BI recusar abrir o projeto, copie a mensagem de erro e mande para o Claude: o gerador é corrigido no Mac.
+As seções 1 a 3 abaixo são o caminho manual, caso prefira montar o modelo do zero (ou pelo navegador, subindo o `painel_logistica.xlsx`).
 
 ## 1. Importar
 

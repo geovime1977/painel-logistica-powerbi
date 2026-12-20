@@ -1,0 +1,24 @@
+table dim_mercadoria
+	lineageTag: 99fe67ef-6895-4ed9-ab22-46c22abc6328
+
+	column mercadoria_antt
+		dataType: string
+		lineageTag: 45e72bf1-d92c-4498-ade4-6ca3bb9815d5
+		summarizeBy: none
+		sourceColumn: mercadoria_antt
+
+	column grupo_mercadoria
+		dataType: string
+		lineageTag: e7456fa4-4355-4f15-baf9-898e6f52c427
+		summarizeBy: none
+		sourceColumn: grupo_mercadoria
+
+	partition dim_mercadoria = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "\dim_mercadoria.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"mercadoria_antt", type text}, {"grupo_mercadoria", type text}}, "en-US")
+				in
+				    Tipos

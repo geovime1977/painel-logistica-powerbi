@@ -1,3 +1,4 @@
+"""Baixa a carga ferroviária da ANTT (2019-2026) e gera o modelo estrela do painel Power BI. Uso: [--baixar]"""
 import re
 import sys
 import urllib.request
