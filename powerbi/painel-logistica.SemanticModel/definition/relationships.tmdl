@@ -1,20 +1,20 @@
-relationship 25976b8b-4c8a-4b4f-b233-4d41d32162b1
+relationship 75e1c081-50f7-4c4b-b1a2-e09aad81a29f
 	fromColumn: fato_producao.ferrovia
 	toColumn: dim_ferrovia.ferrovia
 
-relationship 3f14a845-938e-44d8-ba9c-5995fd7a90c4
+relationship 056f2d87-3a8f-4544-9bd5-b396d891fd4b
 	fromColumn: fato_producao.mercadoria_antt
 	toColumn: dim_mercadoria.mercadoria_antt
 
-relationship 57ec638b-25c1-41c1-a7dd-e535a80b4f79
+relationship 87ae7233-ed4c-47eb-85b2-e8bb3e0801e1
 	fromColumn: fato_producao.uf_origem
 	toColumn: dim_uf.uf
 
-relationship 3d0bf051-2810-433d-bda7-4957866e7a0c
+relationship 9e915f32-d46a-4030-8bc7-493e208bdbd1
 	isActive: false
 	fromColumn: fato_producao.uf_destino
 	toColumn: dim_uf.uf
 
-relationship 93d3ac5a-59a3-427c-ad5f-471e4bd34893
+relationship b07f6857-45b1-4115-ae94-9f4111c3b650
 	fromColumn: fato_producao.data
 	toColumn: dCalendario.Date

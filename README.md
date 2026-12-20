@@ -27,3 +27,11 @@ Saída real (Mt = milhões de toneladas úteis):
 Minério de ferro responde por cerca de 70% das toneladas; grãos e farelos vêm em segundo.
 
 Fonte: ANTT — dados.antt.gov.br, conjunto "Sistema de Acompanhamento do Desempenho Operacional das Concessionárias (SIADE)".
+
+## Sem internet
+
+```bash
+.venv/bin/python powerbi_offline.py tudo --abrir        # trata dados, confere, gera PBIP, scripts web e painel HTML
+.venv/bin/python powerbi_offline.py consulta --por corredor --ano 2025
+.venv/bin/python powerbi_offline.py pergunta "Por que o agro pesa no 2º semestre?"   # Ollama local
+```

@@ -1,110 +1,110 @@
 table fato_producao
-	lineageTag: 1c00d014-24d4-49a7-8303-06c3e4606b80
+	lineageTag: 0ed2333c-eac4-4c7e-8808-0f84a113b589
 
 	column data
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: 37cb8370-1ed2-4fd8-95c3-ef46d4360f53
+		lineageTag: 718410cc-ddac-4c8e-b1a2-4c720fe26690
 		summarizeBy: none
 		sourceColumn: data
 
 	column ferrovia
 		dataType: string
-		lineageTag: 47264bfd-8587-40e9-9379-43c8ed8b0d45
+		lineageTag: 49d752c5-0bfb-42a1-bab5-151f1bde32f8
 		summarizeBy: none
 		sourceColumn: ferrovia
 
 	column mercadoria_antt
 		dataType: string
-		lineageTag: 99776b75-9340-4948-adbc-5088df5ddebc
+		lineageTag: 435ed578-478f-409e-921d-b8f41da78d3f
 		summarizeBy: none
 		sourceColumn: mercadoria_antt
 
 	column estacao_origem
 		dataType: string
-		lineageTag: 25693fd2-f9fa-44bc-b8f0-09388f51c12b
+		lineageTag: 3897ebbd-be0d-45cf-84a4-fbda26794f26
 		summarizeBy: none
 		sourceColumn: estacao_origem
 
 	column uf_origem
 		dataType: string
-		lineageTag: 537a2b83-8ea9-411e-891e-3ce3939fa1d4
+		lineageTag: f7393605-4751-4f24-a6cc-3f8367017292
 		summarizeBy: none
 		sourceColumn: uf_origem
 
 	column estacao_destino
 		dataType: string
-		lineageTag: 091ef2fb-0317-42a0-a3b6-3acf96345b7b
+		lineageTag: b777521c-0882-4758-bf9b-28ea8dca679b
 		summarizeBy: none
 		sourceColumn: estacao_destino
 
 	column uf_destino
 		dataType: string
-		lineageTag: a8010e9f-515e-4f30-8699-ffbb13a3566f
+		lineageTag: aa87be2a-907e-4ef1-b7c5-9b61650ae9b0
 		summarizeBy: none
 		sourceColumn: uf_destino
 
 	column corredor_uf
 		dataType: string
-		lineageTag: 85fc6b6e-8dbe-4b80-a241-9b94b2012fae
+		lineageTag: 1bfc2797-a3f1-4889-95aa-1fc2622769f4
 		summarizeBy: none
 		sourceColumn: corredor_uf
 
 	column fluxo_interestadual
 		dataType: string
-		lineageTag: a84dccc8-0b8a-4c68-b300-da16e9a7e402
+		lineageTag: ce382d6f-5caa-44e8-95d2-6e2a778c5042
 		summarizeBy: none
 		sourceColumn: fluxo_interestadual
 
 	column tu
 		dataType: int64
 		formatString: #,0
-		lineageTag: 1c0f9357-1ee6-4258-9f31-857b9d3dc1e6
+		lineageTag: b1a15731-5cf5-4624-bbc2-076b9225593f
 		summarizeBy: sum
 		sourceColumn: tu
 
 	column tku
 		dataType: int64
 		formatString: #,0
-		lineageTag: 5cc349e2-27b5-474c-a4e4-1d36556b9735
+		lineageTag: 3e9eee9c-5838-46d5-a4a7-c0f56d93d8bd
 		summarizeBy: sum
 		sourceColumn: tku
 
 	measure Toneladas = SUM(fato_producao[tu])
 		formatString: #,0
-		lineageTag: 864066ec-dfd6-4807-a6d7-c7249fae4f6a
+		lineageTag: adba78a1-bcd3-4163-b113-a41b0d8a0b82
 
 	measure 'Toneladas (Mt)' = [Toneladas] / 1e6
 		formatString: #,0.0
-		lineageTag: 97081b8c-2840-4e94-9ff0-f2dceef1d6bb
+		lineageTag: 08332f2e-f11c-4565-8ef5-dc886ed95e09
 
 	measure 'TKU (bi)' = SUM(fato_producao[tku]) / 1e9
 		formatString: #,0.0
-		lineageTag: 97dabe01-2f88-41a0-8f81-5e685836026d
+		lineageTag: d5b5b253-501c-4662-85ec-0afe13c1d134
 
 	measure 'Distancia Media (km)' = DIVIDE(SUM(fato_producao[tku]), [Toneladas])
 		formatString: #,0
-		lineageTag: f0cccd7c-f40b-478e-a0a5-b5a9664d1394
+		lineageTag: 946e4ac6-4d58-4d55-804c-55d980ff24ad
 
 	measure 'Toneladas Ano Anterior' = CALCULATE([Toneladas], SAMEPERIODLASTYEAR(FILTER(VALUES(dCalendario[Date]), dCalendario[Date] <= EOMONTH(CALCULATE(MAX(fato_producao[data]), ALL(fato_producao)), 0))))
 		formatString: #,0
-		lineageTag: 761b079f-98db-4f45-b302-fab5b66b99fe
+		lineageTag: 5f871524-4e4c-432a-852b-c1a3f9acae98
 
 	measure 'Variacao % AA' = DIVIDE([Toneladas] - [Toneladas Ano Anterior], [Toneladas Ano Anterior])
 		formatString: 0.0%
-		lineageTag: 42bdcc13-8ebc-4634-a56f-3fe35883f9bb
+		lineageTag: 4bba0550-42a5-43eb-a148-a0c1907b88bb
 
 	measure 'Participacao %' = DIVIDE([Toneladas], CALCULATE([Toneladas], ALLSELECTED(fato_producao)))
 		formatString: 0.0%
-		lineageTag: 0980a669-9e3d-47c1-8d5f-c1dbfd3332ec
+		lineageTag: d23e3a24-1295-4625-963c-58b6b2142f41
 
 	measure 'Toneladas Acum Ano' = TOTALYTD([Toneladas], dCalendario[Date])
 		formatString: #,0
-		lineageTag: 7fce775e-8e4b-42f2-a2a3-0e43f7063534
+		lineageTag: 4d133175-4bfd-4ec4-aa42-a15e018050fd
 
 	measure 'Toneladas por UF Destino' = CALCULATE([Toneladas], USERELATIONSHIP(fato_producao[uf_destino], dim_uf[uf]))
 		formatString: #,0
-		lineageTag: 07ccd4d4-9114-402f-a637-2e4e102bb998
+		lineageTag: 1dead35b-b10a-456a-a39e-6e4d9579fbad
 
 	partition fato_producao = m
 		mode: import

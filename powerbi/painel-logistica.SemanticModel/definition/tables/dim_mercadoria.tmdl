@@ -1,15 +1,15 @@
 table dim_mercadoria
-	lineageTag: 9317a036-9e57-4335-815b-1671b62cbd3f
+	lineageTag: a532ecc0-12a8-45e7-ba72-ad944f90beb8
 
 	column mercadoria_antt
 		dataType: string
-		lineageTag: 6dec8792-0778-4b76-9ab3-ed075bc1a028
+		lineageTag: 8a03c10a-0e65-4b95-903e-3c18654ab3f4
 		summarizeBy: none
 		sourceColumn: mercadoria_antt
 
 	column grupo_mercadoria
 		dataType: string
-		lineageTag: 21589d54-b3c1-405c-b4ec-6796e216fc53
+		lineageTag: a01095c6-c095-4f82-8629-52846b0b9fe3
 		summarizeBy: none
 		sourceColumn: grupo_mercadoria
 

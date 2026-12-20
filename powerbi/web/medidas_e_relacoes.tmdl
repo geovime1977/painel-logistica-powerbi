@@ -1,0 +1,43 @@
+createOrReplace
+
+	ref table fato_producao
+
+		measure 'Toneladas' = SUM(fato_producao[tu])
+			formatString: #,0
+
+		measure 'Toneladas (Mt)' = [Toneladas] / 1e6
+			formatString: #,0.0
+
+		measure 'TKU (bi)' = SUM(fato_producao[tku]) / 1e9
+			formatString: #,0.0
+
+		measure 'Distancia Media (km)' = DIVIDE(SUM(fato_producao[tku]), [Toneladas])
+			formatString: #,0
+
+		measure 'Toneladas Ano Anterior' = CALCULATE([Toneladas], SAMEPERIODLASTYEAR(FILTER(VALUES(dCalendario[Date]), dCalendario[Date] <= EOMONTH(CALCULATE(MAX(fato_producao[data]), ALL(fato_producao)), 0))))
+			formatString: #,0
+
+		measure 'Variacao % AA' = DIVIDE([Toneladas] - [Toneladas Ano Anterior], [Toneladas Ano Anterior])
+			formatString: 0.0%
+
+		measure 'Participacao %' = DIVIDE([Toneladas], CALCULATE([Toneladas], ALLSELECTED(fato_producao)))
+			formatString: 0.0%
+
+		measure 'Toneladas Acum Ano' = TOTALYTD([Toneladas], dCalendario[Date])
+			formatString: #,0
+
+		measure 'Toneladas por UF Destino' = CALCULATE([Toneladas], USERELATIONSHIP(fato_producao[uf_destino], dim_uf[uf]))
+			formatString: #,0
+
+	relationship rel_uf_origem
+		fromColumn: fato_producao.uf_origem
+		toColumn: dim_uf.uf
+
+	relationship rel_uf_destino
+		isActive: false
+		fromColumn: fato_producao.uf_destino
+		toColumn: dim_uf.uf
+
+	relationship rel_data
+		fromColumn: fato_producao.data
+		toColumn: dCalendario.Date

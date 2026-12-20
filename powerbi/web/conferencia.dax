@@ -1,0 +1,3 @@
+EVALUATE
+SUMMARIZECOLUMNS(dCalendario[Ano], "Mt", [Toneladas (Mt)], "TKU bi", [TKU (bi)], "km", [Distancia Media (km)], "Var AA", [Variacao % AA])
+ORDER BY dCalendario[Ano]

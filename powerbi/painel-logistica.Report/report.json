@@ -5,7 +5,7 @@
   "filters": "[]",
   "sections": [
     {
-      "name": "b78911c8166e4da0a74d",
+      "name": "090be9e81d2b4df89888",
       "displayName": "Visão geral",
       "displayOption": 1,
       "width": 1280,
@@ -16,7 +16,7 @@
       "ordinal": 0
     },
     {
-      "name": "3cc4527b65254544ba31",
+      "name": "7498ca5c1330442e82d1",
       "displayName": "Mercadorias",
       "displayOption": 1,
       "width": 1280,
@@ -27,7 +27,7 @@
       "ordinal": 1
     },
     {
-      "name": "c040d5579b07481b81de",
+      "name": "00202c0096ae4c048514",
       "displayName": "Corredores",
       "displayOption": 1,
       "width": 1280,
@@ -38,7 +38,7 @@
       "ordinal": 2
     },
     {
-      "name": "a81e834f32f942aebea3",
+      "name": "d9da59c63cb141a79ae8",
       "displayName": "Sazonalidade do agro",
       "displayOption": 1,
       "width": 1280,

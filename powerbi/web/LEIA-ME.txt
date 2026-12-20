@@ -1,0 +1,6 @@
+Para refazer o modelo no app.powerbi.com quando houver internet:
+1. Criar > CSV > enviar dados/tratados/fato_producao.csv.
+2. Power Query: Obter dados > Consulta em branco; colar cada arquivo .m (nome da consulta = nome do arquivo).
+3. Abrir o modelo > Edicao > Exibicao TMDL > colar medidas_e_relacoes.tmdl > Aplicar.
+4. Meu workspace > Atualizar agora no modelo.
+5. Consultas DAX > colar conferencia.dax > Executar; comparar com dados/tratados/conferencia_anual.csv (2025 incluso).
